@@ -1,8 +1,7 @@
 
 package com.apishield.service;
 
-import com.apishield.dto.response.EndpointResponse;
-import com.apishield.dto.response.SecurityFindingResponse;
+import com.apishield.dto.response.*;
 import com.apishield.security.engine.SecurityEngine;
 
 import org.springframework.stereotype.Service;
@@ -18,9 +17,35 @@ public class SecurityAnalysisService {
         this.securityEngine = securityEngine;
     }
 
-    public List<SecurityFindingResponse> analyze(
-            List<EndpointResponse> endpoints
+    public SecurityAnalysisResponse analyze(
+            OpenApiParseResponse parseResponse
     ) {
-        return securityEngine.analyze(endpoints);
+
+        List<SecurityFindingResponse> findings =
+                securityEngine.analyze(parseResponse.endpoints());
+
+        long high = findings.stream()
+                .filter(f -> f.severity().equals("HIGH"))
+                .count();
+
+        long medium = findings.stream()
+                .filter(f -> f.severity().equals("MEDIUM"))
+                .count();
+
+        long low = findings.stream()
+                .filter(f -> f.severity().equals("LOW"))
+                .count();
+
+        return new SecurityAnalysisResponse(
+                parseResponse.title(),
+                parseResponse.version(),
+                parseResponse.totalEndpoints(),
+                findings.size(),
+                (int) high,
+                (int) medium,
+                (int) low,
+                parseResponse.endpoints(),
+                findings
+        );
     }
 }
