@@ -76,7 +76,8 @@ public class OpenApiParserService {
                             method.name(),
                             operation.getSummary(),
                             operation.getOperationId(),
-                            securityRequired
+                            securityRequired,
+                            Boolean.TRUE.equals(operation.getDeprecated())
                     );
 
                     endpoints.add(endpoint);
