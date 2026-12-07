@@ -5,7 +5,8 @@ public record EndpointResponse(
     String method,
     String summary,
     String operationId,
-    boolean securityRequired
+    boolean securityRequired,
+    boolean deprecated
 ){
 
 }
