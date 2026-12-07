@@ -12,6 +12,6 @@ public record SecurityAnalysisResponse(
         int mediumFindings,
         int lowFindings,
         List<EndpointResponse> endpoints,
-        List<SecurityFindingResponse> findings
-) {
-}
+        List<SecurityFindingResponse> findings,
+        RiskScoreResponse riskScore
+) {}
