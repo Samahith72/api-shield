@@ -1,0 +1,21 @@
+
+openapi: 3.0.3
+
+info:
+  title: APIShield Demo API
+  version: 1.0.0
+
+paths:
+  /api/users:
+    get:
+      summary: Get all users
+      operationId: getUsers
+
+    post:
+      summary: Create a user
+      operationId: createUser
+
+  /api/users/{id}:
+    get:
+      summary: Get user by ID
+      operationId: getUserById
